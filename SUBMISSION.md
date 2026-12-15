@@ -44,13 +44,11 @@ Or locally: npm install && npm start → http://localhost:4173.
 npm test runs the end-to-end testnet verification headlessly.
 
 ## Still needed before submitting (tg)
+Done 2026-12-15: public repo pushed, GitHub Pages live demo deployed,
+20s demo video (orbitpay-demo.mp4) committed.
 1. DoraHacks account + register for Stellar Hacks: Full Orbit (tg himself).
-2. Push this folder to a public GitHub repo (needs tg approval; repo name
-   suggestion: orbitpay-stellar). Remove node_modules (already gitignored).
-3. Optional but helpful: deploy the static site somewhere public (e.g.
-   GitHub Pages) and add the live demo URL to the submission + README.
-4. Optional demo video (≤2 min): home → demo → pay → receipt.
-5. Confirm payout details on DoraHacks (XLM wallet address for prizes).
+2. Paste the fields above into the submission form; attach repo + demo links.
+3. Confirm payout details on DoraHacks (XLM wallet address for prizes).
 
 ## Unverified rule details
 - Official DoraHacks page did not fetch from the build sandbox (HTTP 405);
