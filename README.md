@@ -11,6 +11,11 @@ Horizon. No backend, no custody, no signup.
 Built for **Stellar Hacks: Full Orbit** (DoraHacks). Runs on **Stellar
 Testnet**; demo funds have no value.
 
+**Live demo:** https://dsf-df.github.io/orbitpay-stellar/ — click
+"Try the 30-second demo", no wallet needed.
+**Source:** https://github.com/dsf-df/orbitpay-stellar ·
+**Demo video:** [orbitpay-demo.mp4](orbitpay-demo.mp4)
+
 ![OrbitPay home](shots/01-home.png)
 
 ## Who it's for

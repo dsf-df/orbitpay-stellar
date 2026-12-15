@@ -33,8 +33,14 @@ No Soroban contract (classic payments by design — instant, near-zero fees).
 - Web app merchant view: ca10789368ef52a2b2bc73fc8eceb13308f4e55930cdfbaba16802f792f9f220 (ledger 6260280)
 - Web app payer view: 4dbb620486e670b633e7b54098caed588a15fc73f63e6b9b29a4bd488bcbc21d (ledger 6260284)
 
+## Links
+- GitHub repo: https://github.com/dsf-df/orbitpay-stellar
+- Live demo: https://dsf-df.github.io/orbitpay-stellar/
+- Demo video: orbitpay-demo.mp4 in the repo root
+
 ## Run instructions
-npm install && npm start → http://localhost:4173 → "Try the 30-second demo".
+Open the live demo and click "Try the 30-second demo" — no wallet needed.
+Or locally: npm install && npm start → http://localhost:4173.
 npm test runs the end-to-end testnet verification headlessly.
 
 ## Still needed before submitting (tg)
