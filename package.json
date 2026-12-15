@@ -1,0 +1,16 @@
+{
+  "name": "orbitpay",
+  "version": "0.1.0",
+  "description": "Stellar payment requests: share a link or QR, get a verified on-chain receipt. Testnet demo.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/flow.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "private": true,
+  "type": "module"
+}

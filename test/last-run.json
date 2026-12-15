@@ -1,0 +1,11 @@
+{
+  "network": "Stellar Testnet",
+  "merchant": "GABGNIP6P3QLYP7YAR6K6LZ5MFJQZOEL2MH3MGNU6AVBYREJN4OG7VWN",
+  "payer": "GAGDDNPBNWS7A7VGJNTULSA76YVBKGI36AK7TDBVPRKAOAVQ7RHBY7S7",
+  "amount": "12.5000000",
+  "asset": "XLM",
+  "memo": "ORB-TEST-XWLTE",
+  "txHash": "2302f64b33ca5f3dd7a3b912ab52157ee53a36d8bed930fa56f281f4af522aea",
+  "createdAt": "2026-12-15T08:52:38Z",
+  "explorer": "https://stellar.expert/explorer/testnet/tx/2302f64b33ca5f3dd7a3b912ab52157ee53a36d8bed930fa56f281f4af522aea"
+}

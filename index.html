@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitPay — Stellar payment requests that settle in seconds</title>
+<meta name="description" content="Create a Stellar payment link or QR, share it, and watch a verified on-chain receipt appear. Testnet demo, zero setup.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='16' fill='%237c5cff'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='18' fill='none' stroke='%2300c2a8' stroke-width='7' transform='rotate(-20 50 50)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="OrbitPay home">
+    <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="15" fill="#7c5cff"/><ellipse cx="50" cy="50" rx="44" ry="18" fill="none" stroke="#00c2a8" stroke-width="7" transform="rotate(-20 50 50)"/></svg>
+    <span>OrbitPay</span>
+  </a>
+  <div class="topbar-right">
+    <span class="badge badge-testnet" title="This demo runs on the Stellar test network. No real funds.">● Stellar Testnet</span>
+    <a class="top-link" href="#how">How it works</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ MERCHANT / CREATE VIEW ============ -->
+  <section id="create-view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Payment requests on Stellar</p>
+        <h1>Send a link.<br>Get paid in seconds.<br><span class="grad">Prove it on-chain.</span></h1>
+        <p class="lede">OrbitPay turns any Stellar account into a checkout: create a payment request, share the link or QR, and the moment the exact payment lands you get a verified receipt — amount, sender, ledger and transaction hash, straight from Horizon.</p>
+        <div class="hero-actions">
+          <button id="demo-btn" class="btn btn-primary btn-lg" type="button">▶ Try the 30-second demo</button>
+          <span class="hero-note">No wallet, no signup.<br>We fund throwaway testnet accounts for you.</span>
+        </div>
+        <ul class="hero-points">
+          <li><strong>~5s</strong> settlement</li>
+          <li><strong>XLM &amp; USDC</strong> on testnet</li>
+          <li><strong>SEP-7</strong> wallet QR</li>
+          <li><strong>Zero</strong> backend</li>
+        </ul>
+      </div>
+
+      <form id="create-form" class="card create-card" novalidate>
+        <h2>Create a payment request</h2>
+        <label>
+          <span>Your name / shop name</span>
+          <input id="f-name" type="text" maxlength="40" placeholder="e.g. Demo Coffee Co." autocomplete="off">
+        </label>
+        <label>
+          <span>Receiving Stellar address <em>(testnet)</em></span>
+          <div class="input-row">
+            <input id="f-to" type="text" spellcheck="false" placeholder="G…" autocomplete="off">
+            <button id="demo-merchant-btn" class="btn btn-ghost" type="button" title="Generate and fund a throwaway testnet account">Use demo account</button>
+          </div>
+          <small id="merchant-hint" class="hint"></small>
+        </label>
+        <div class="grid-2">
+          <label>
+            <span>Amount</span>
+            <input id="f-amount" type="number" min="0" step="any" value="12.50" inputmode="decimal">
+          </label>
+          <label>
+            <span>Asset</span>
+            <select id="f-asset">
+              <option value="XLM" selected>XLM</option>
+              <option value="USDC">USDC (testnet)</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>What's it for? <em>(shown to payer)</em></span>
+          <input id="f-note" type="text" maxlength="80" placeholder="e.g. Two flat whites + banana bread" autocomplete="off">
+        </label>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit">Create payment link →</button>
+        <p class="fineprint">Testnet only — demo funds have no value. Never paste a mainnet secret key anywhere; OrbitPay never asks for one.</p>
+      </form>
+    </div>
+
+    <!-- invoice / status -->
+    <section id="invoice-section" class="invoice-wrap" hidden>
+      <div class="card invoice-card">
+        <div class="invoice-head">
+          <div>
+            <p class="eyebrow" id="inv-id">Invoice</p>
+            <h2 id="inv-title">Payment request</h2>
+            <p class="inv-note" id="inv-note"></p>
+          </div>
+          <div class="inv-amount"><span id="inv-amount">0</span> <small id="inv-asset">XLM</small></div>
+        </div>
+        <div class="invoice-body">
+          <div class="qr-box">
+            <div id="qr" aria-label="Payment QR code"></div>
+            <div class="qr-toggle" role="tablist" aria-label="QR type">
+              <button id="qr-link-btn" class="chip chip-on" type="button">Payment link</button>
+              <button id="qr-sep7-btn" class="chip" type="button">Wallet (SEP-7)</button>
+            </div>
+          </div>
+          <div class="invoice-side">
+            <label class="link-label">Share this link
+              <div class="input-row">
+                <input id="inv-link" type="text" readonly spellcheck="false">
+                <button id="copy-link-btn" class="btn btn-ghost" type="button">Copy</button>
+              </div>
+            </label>
+            <dl class="kv">
+              <div><dt>To</dt><dd id="inv-to" class="mono"></dd></div>
+              <div><dt>Memo</dt><dd id="inv-memo" class="mono"></dd></div>
+              <div><dt>Status</dt><dd><span id="inv-status" class="status status-waiting"><span class="pulse"></span>Waiting for payment…</span></dd></div>
+            </dl>
+            <div class="invoice-actions">
+              <a id="open-payer-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Open payer view ↗</a>
+              <button id="demo-pay-btn" class="btn btn-secondary" type="button">Pay it myself (demo wallet)</button>
+            </div>
+            <p id="pay-log" class="pay-log" aria-live="polite"></p>
+          </div>
+        </div>
+        <div id="receipt" class="receipt" hidden></div>
+      </div>
+    </section>
+
+    <section id="history-section" class="history" hidden>
+      <h3>Your requests on this device</h3>
+      <ul id="history-list"></ul>
+    </section>
+
+    <section id="how" class="how">
+      <h2>How it works</h2>
+      <div class="how-grid">
+        <article><span class="step">1</span><h3>Create</h3><p>Enter an amount and your testnet address. OrbitPay mints an invoice ID and encodes it as the transaction memo, so every payment is matchable.</p></article>
+        <article><span class="step">2</span><h3>Share</h3><p>Send the link, or show the QR. The wallet QR is a standard <strong>SEP-7</strong> URI, so real Stellar wallets can scan and pay it too.</p></article>
+        <article><span class="step">3</span><h3>Verify</h3><p>OrbitPay polls Horizon and matches destination + amount + asset + memo. When it lands — about five seconds — you get a receipt with the transaction hash.</p></article>
+      </div>
+      <p class="how-note">Built for the Stellar Hacks: Full Orbit hackathon. Static site, no backend, no custody: funds move wallet-to-wallet on Stellar, and this page only reads public ledger data.</p>
+    </section>
+  </section>
+
+  <!-- ============ PAYER VIEW ============ -->
+  <section id="pay-view" hidden>
+    <div class="pay-wrap">
+      <div class="card pay-card">
+        <p class="eyebrow" id="pay-id">Invoice</p>
+        <h1 class="pay-title"><span id="pay-name">Merchant</span> requests</h1>
+        <div class="pay-amount"><span id="pay-amount">0</span> <small id="pay-asset">XLM</small></div>
+        <p class="inv-note" id="pay-note"></p>
+        <dl class="kv">
+          <div><dt>To</dt><dd id="pay-to" class="mono"></dd></div>
+          <div><dt>Memo</dt><dd id="pay-memo" class="mono"></dd></div>
+          <div><dt>Network</dt><dd>Stellar Testnet (demo funds, no value)</dd></div>
+          <div><dt>Status</dt><dd><span id="pay-status" class="status status-waiting"><span class="pulse"></span>Waiting for payment…</span></dd></div>
+        </dl>
+        <button id="pay-freighter-btn" class="btn btn-primary btn-block" type="button">Pay with Freighter wallet</button>
+        <button id="pay-demo-btn" class="btn btn-secondary btn-block" type="button">Pay with a free demo wallet</button>
+        <p id="pay-view-log" class="pay-log" aria-live="polite"></p>
+        <div id="pay-receipt" class="receipt" hidden></div>
+        <p class="fineprint">The demo wallet is a throwaway testnet account funded by Friendbot in your browser. Its secret never leaves this page and is discarded after payment.</p>
+      </div>
+      <p class="pay-back"><a href="./">← Create your own payment request</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>OrbitPay · Stellar Hacks: Full Orbit entry · MIT</span>
+  <span>Testnet only — not for real funds.</span>
+</footer>
+
+<script src="vendor/stellar-sdk.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
